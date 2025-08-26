@@ -15,7 +15,7 @@ const CliAutoComplete = {
 };
 
 CliAutoComplete.isEnabled = function() {
-    return this.isBuilding() || (this.configEnabled && FC.CONFIG.flightControllerIdentifier === "INAV" && this.builder.state !== 'fail');
+    return this.isBuilding() || (this.configEnabled && FC.CONFIG.flightControllerIdentifier === "IDRP" && this.builder.state !== 'fail');
 };
 
 CliAutoComplete.isBuilding = function() {
