@@ -405,7 +405,7 @@ var SerialBackend = (function () {
                 GUI.log(i18n.getMessage('apiVersionReceived', [FC.CONFIG.apiVersion]));
 
                 MSP.send_message(MSPCodes.MSP_FC_VARIANT, false, false, function () {
-                    if (FC.CONFIG.flightControllerIdentifier == 'INAV') {
+                    if (FC.CONFIG.flightControllerIdentifier == 'IDRP') {
                         MSP.send_message(MSPCodes.MSP_FC_VERSION, false, false, function () {
 
                             GUI.log(i18n.getMessage('fcInfoReceived', [FC.CONFIG.flightControllerIdentifier, FC.CONFIG.flightControllerVersion]));
