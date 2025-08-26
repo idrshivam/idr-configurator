@@ -834,7 +834,7 @@ TABS.firmware_flasher.onOpen = function(openInfo) {
             }
 
             MSP.send_message(MSPCodes.MSP_FC_VARIANT, false, false, function () {
-                if (FC.CONFIG.flightControllerIdentifier == 'INAV') {
+                if (FC.CONFIG.flightControllerIdentifier == 'IDRP') {
                     MSP.send_message(MSPCodes.MSP_FC_VERSION, false, false, function () {
                         if (semver.lt(FC.CONFIG.flightControllerVersion, "5.0.0")) {
                             GUI.log(i18n.getMessage('targetPrefetchFailOld'));
