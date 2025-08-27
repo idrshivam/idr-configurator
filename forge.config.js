@@ -1,5 +1,5 @@
-const path = require('path');
 const fs = require('fs');
+const path = require('path');
 
 module.exports = {
   packagerConfig: {
@@ -36,7 +36,19 @@ module.exports = {
           console.log('Artifact: ' + newPath);
         });
       });
-    }
+    },
+    postPackage: async (forgeConfig, options) => {
+      // Remove ARM64 SITL binary for x64 build
+      if (process.arch === 'x64' && options.appPath) {
+        const arm64SitlPath = path.join(options.appPath, 'resources', 'sitl', 'linux', 'arm64', 'inav_SITL');
+        if (fs.existsSync(arm64SitlPath)) {
+          fs.unlinkSync(arm64SitlPath);
+          console.log('Removed ARM64 SITL binary for x64 build.');
+        }
+      } else if (!options.appPath) {
+        console.warn('postPackage hook: options.appPath is undefined, skipping ARM64 SITL removal.');
+      }
+    },
   },
   rebuildConfig: {},
   makers: [
